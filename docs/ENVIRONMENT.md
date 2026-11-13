@@ -24,6 +24,10 @@ Without `--all-extras` it installs only inference runtime dependencies; optional
 evaluator/driver packages are for development. Build tools require `--build`.
 Bootstrap does not run tests, connect to databases, or call providers.
 
+## Conversion local profile (2026-11-13)
+
+This checkout is an unhosted tool. The SoftwareFactory conversion does not instantiate S0–S5 listeners. The observed journey uses Python 3.12.13 from `uv sync --frozen --inexact` into this checkout's `.venv` (uv selected its 3.12.13 interpreter; `.venv\Scripts\python.exe --version` reported 3.12.13). The shipped entry is `.venv\Scripts\la.exe`. Writable journey data for that run is `C:\Users\Roy Harden\AppData\Local\PortfolioBuilder\legacy-archaeology\la-runs-sfconv`, outside this git tree. No host port is claimed. Live providers and PostgreSQL stay inactive. The reopen check is `python -m unittest tests.journey.test_durable_reopen` with that interpreter. A backup of the run store is not a restore qualification.
+
 ## Tests without changing cwd
 
 The inherited tests are stdlib unittest modules with leaf-local helper imports.
