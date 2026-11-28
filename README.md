@@ -4,6 +4,8 @@ Local CLI and static report for a narrow synthetic fixed-width ASCII account led
 
 Normal-mode validation is underway on Python 3.12.13 with pinned local dependencies. Public keyless intake, inference and CLI regression checks have executed; remaining failures and independent review are tracked by the delivery team. This does not establish database verification, benchmark success or product acceptance. No production migration is supported. Live provider activation remains closed. The inference wheel contains only `src/la`; evaluator code and fixtures remain separate.
 
+Verified 2026-11-28 with Python 3.12.13, running each `tests/` leaf in its own unittest process as [environment setup](docs/ENVIRONMENT.md) describes: contracts 16, convert 33, inference 49, ingest 55, journey 61 (including a new-process ruling read-back), postgres 58 (39 skipped without a disposable database), providers 28, review 18 and sql 4 all pass. The evaluation leaf (73 errors) and one e2e case error because the optional `cryptography` package was not installed in that environment.
+
 [Regression source and later commands](docs/TESTING.md) document the authored
 contract/provider/journey cases and their commands. Test source alone is not evidence of a passing run.
 [Explanation/target evidence consumers](docs/EVIDENCE.md) document bounded ambiguity
